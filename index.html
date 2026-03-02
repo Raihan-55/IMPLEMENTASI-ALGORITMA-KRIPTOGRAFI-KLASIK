@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherLab — Enkripsi & Dekripsi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="bg-gray-50 text-gray-800 min-h-screen">
+
+    <!-- ══ NAVBAR ══ -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div
+        class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
+
+        <!-- Brand -->
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span
+            class="font-semibold text-gray-900 text-base tracking-tight">Kalkulator Web Based Kriptografi Klasik</span>
+        </div>
+
+        <!-- Divider -->
+        <div class="hidden sm:block w-px h-5 bg-gray-200"></div>
+
+        <!-- Nav links desktop -->
+        <div class="hidden sm:flex items-center gap-1" id="navLinks">
+          <button onclick="showPanel('vigenere',this)"
+            class="nav-link px-3 py-1.5 rounded-md text-sm font-medium text-white bg-gray-900 transition-all">Vigenère</button>
+          <button onclick="showPanel('affine',this)"
+            class="nav-link px-3 py-1.5 rounded-md text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all">Affine</button>
+          <button onclick="showPanel('playfair',this)"
+            class="nav-link px-3 py-1.5 rounded-md text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all">Playfair</button>
+          <button onclick="showPanel('hill',this)"
+            class="nav-link px-3 py-1.5 rounded-md text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all">Hill</button>
+          <button onclick="showPanel('enigma',this)"
+            class="nav-link px-3 py-1.5 rounded-md text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all">Enigma</button>
+        </div>
+
+        <!-- Hamburger mobile -->
+        <button class="sm:hidden p-2 rounded-md text-gray-500 hover:bg-gray-100"
+          onclick="toggleMobileMenu()">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div
+        class="sm:hidden hidden border-t border-gray-100 px-4 py-2 flex flex-col gap-1"
+        id="mobileMenu">
+        <button onclick="showPanel('vigenere',this);toggleMobileMenu()"
+          class="nav-link text-left px-3 py-2 rounded-md text-sm font-medium text-white bg-gray-900">Vigenère</button>
+        <button onclick="showPanel('affine',this);toggleMobileMenu()"
+          class="nav-link text-left px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100">Affine</button>
+        <button onclick="showPanel('playfair',this);toggleMobileMenu()"
+          class="nav-link text-left px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100">Playfair</button>
+        <button onclick="showPanel('hill',this);toggleMobileMenu()"
+          class="nav-link text-left px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100">Hill</button>
+        <button onclick="showPanel('enigma',this);toggleMobileMenu()"
+          class="nav-link text-left px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100">Enigma</button>
+      </div>
+    </nav>
+
+    <!-- ══ CONTENT ══ -->
+    <div class="max-w-5xl mx-auto px-4 py-8">
+
+      <!-- Page header -->
+      <div class="mb-6">
+        <h1 class="text-xl font-semibold text-gray-900 tracking-tight"
+          id="pageTitle">Vigenère Cipher</h1>
+        <p class="text-sm text-gray-400 mt-0.5 mono" id="pageSubtitle">Enkripsi
+          polialfabetik dengan kunci kata yang berulang</p>
+      </div>
+
+      <!-- ── VIGENÈRE ── -->
+      <div class="panel active bg-white border border-gray-200 rounded-xl p-6"
+        id="panel-vigenere">
+        <p class="mono text-xs text-gray-400 mb-3">C = (P + K) mod 26
+          &nbsp;/&nbsp; P = (C − K) mod 26</p>
+        <span
+          class="inline-block text-xs bg-gray-100 text-gray-500 rounded px-2 py-0.5 mb-4">26
+          huruf alfabet</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Teks Input</label>
+            <textarea id="vig-input" rows="4" placeholder="Masukkan teks..."
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition resize-y"></textarea>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Kunci (hanya
+              huruf)</label>
+            <input type="text" id="vig-key" placeholder="Contoh: SECRET"
+              oninput="this.value=this.value.replace(/[^a-zA-Z]/g,'')"
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition">
+          </div>
+        </div>
+
+        <div class="flex gap-2 flex-wrap mb-4">
+          <button onclick="vigenereProcess('encrypt')"
+            class="px-4 py-2 bg-gray-900 hover:bg-black text-white text-sm font-medium rounded-lg transition">🔒
+            Enkripsi</button>
+          <button onclick="vigenereProcess('decrypt')"
+            class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-800 text-sm font-medium rounded-lg border border-gray-300 transition">🔓
+            Dekripsi</button>
+          <button onclick="clearPanel('vig')"
+            class="px-4 py-2 text-gray-400 hover:text-red-500 hover:bg-red-50 text-sm font-medium rounded-lg border border-gray-200 hover:border-red-300 transition">Hapus</button>
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-gray-500">Hasil</label>
+          <div
+            class="relative mt-1.5 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 min-h-16 transition"
+            id="vig-output-box">
+            <p
+              class="text-xs text-gray-300 uppercase tracking-wider mb-1">Output</p>
+            <p class="text-sm text-green-700 mono break-all"
+              id="vig-output">—</p>
+            <button onclick="copyOutput('vig-output')"
+              class="absolute top-2 right-2 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-400 rounded px-1.5 py-0.5 bg-white transition">Salin</button>
+          </div>
+        </div>
+        <p class="text-red-500 text-xs mt-2" id="vig-error"></p>
+      </div>
+
+      <!-- ── AFFINE ── -->
+      <div class="panel bg-white border border-gray-200 rounded-xl p-6"
+        id="panel-affine">
+        <p class="mono text-xs text-gray-400 mb-3">C = (a·P + b) mod 26
+          &nbsp;/&nbsp; P = a⁻¹·(C − b) mod 26</p>
+        <span
+          class="inline-block text-xs bg-gray-100 text-gray-500 rounded px-2 py-0.5 mb-4">monoalphabetic
+          substitution</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Teks Input</label>
+            <textarea id="aff-input" rows="4" placeholder="Masukkan teks..."
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition resize-y"></textarea>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-medium text-gray-500">Nilai a — koprima
+                dengan 26</label>
+              <select id="aff-a"
+                class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition">
+                <option value="1">1</option><option value="3">3</option><option
+                  value="5">5</option>
+                <option value="7">7</option><option value="9">9</option><option
+                  value="11">11</option>
+                <option value="15">15</option><option
+                  value="17">17</option><option value="19">19</option>
+                <option value="21">21</option><option
+                  value="23">23</option><option value="25">25</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-medium text-gray-500">Nilai b
+                (0–25)</label>
+              <input type="number" id="aff-b" min="0" max="25" value="0"
+                class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 flex-wrap mb-4">
+          <button onclick="affineProcess('encrypt')"
+            class="px-4 py-2 bg-gray-900 hover:bg-black text-white text-sm font-medium rounded-lg transition">🔒
+            Enkripsi</button>
+          <button onclick="affineProcess('decrypt')"
+            class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-800 text-sm font-medium rounded-lg border border-gray-300 transition">🔓
+            Dekripsi</button>
+          <button onclick="clearPanel('aff')"
+            class="px-4 py-2 text-gray-400 hover:text-red-500 hover:bg-red-50 text-sm font-medium rounded-lg border border-gray-200 hover:border-red-300 transition">Hapus</button>
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-gray-500">Hasil</label>
+          <div
+            class="relative mt-1.5 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 min-h-16"
+            id="aff-output-box">
+            <p
+              class="text-xs text-gray-300 uppercase tracking-wider mb-1">Output</p>
+            <p class="text-sm text-green-700 mono break-all"
+              id="aff-output">—</p>
+            <button onclick="copyOutput('aff-output')"
+              class="absolute top-2 right-2 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-400 rounded px-1.5 py-0.5 bg-white transition">Salin</button>
+          </div>
+        </div>
+        <p class="text-red-500 text-xs mt-2" id="aff-error"></p>
+      </div>
+
+      <!-- ── PLAYFAIR ── -->
+      <div class="panel bg-white border border-gray-200 rounded-xl p-6"
+        id="panel-playfair">
+        <p class="mono text-xs text-gray-400 mb-3">Enkripsi digraf — J digabung
+          dengan I, teks dibagi menjadi bigram lalu dienkripsi dengan aturan
+          matriks 5×5.</p>
+        <span
+          class="inline-block text-xs bg-gray-100 text-gray-500 rounded px-2 py-0.5 mb-4">digraph
+          substitution · matriks 5×5</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Teks Input</label>
+            <textarea id="play-input" rows="4" placeholder="Masukkan teks..."
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition resize-y"></textarea>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Kunci</label>
+            <input type="text" id="play-key" placeholder="Contoh: MONARCHY"
+              oninput="this.value=this.value.replace(/[^a-zA-Z]/g,'')"
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition">
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="text-xs font-medium text-gray-500">Matriks 5×5</label>
+          <div
+            class="mt-1.5 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 mono text-sm text-gray-600 tracking-widest whitespace-pre"
+            id="play-matrix">Masukkan kunci untuk melihat matriks</div>
+        </div>
+
+        <div class="flex gap-2 flex-wrap mb-4">
+          <button onclick="playfairProcess('encrypt')"
+            class="px-4 py-2 bg-gray-900 hover:bg-black text-white text-sm font-medium rounded-lg transition">🔒
+            Enkripsi</button>
+          <button onclick="playfairProcess('decrypt')"
+            class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-800 text-sm font-medium rounded-lg border border-gray-300 transition">🔓
+            Dekripsi</button>
+          <button onclick="clearPanel('play')"
+            class="px-4 py-2 text-gray-400 hover:text-red-500 hover:bg-red-50 text-sm font-medium rounded-lg border border-gray-200 hover:border-red-300 transition">Hapus</button>
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-gray-500">Hasil</label>
+          <div
+            class="relative mt-1.5 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 min-h-16"
+            id="play-output-box">
+            <p
+              class="text-xs text-gray-300 uppercase tracking-wider mb-1">Output</p>
+            <p class="text-sm text-green-700 mono break-all"
+              id="play-output">—</p>
+            <button onclick="copyOutput('play-output')"
+              class="absolute top-2 right-2 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-400 rounded px-1.5 py-0.5 bg-white transition">Salin</button>
+          </div>
+        </div>
+        <p class="text-red-500 text-xs mt-2" id="play-error"></p>
+      </div>
+
+      <!-- ── HILL ── -->
+      <div class="panel bg-white border border-gray-200 rounded-xl p-6"
+        id="panel-hill">
+        <p class="mono text-xs text-gray-400 mb-3">Enkripsi berbasis aljabar
+          linear — blok teks dikalikan matriks kunci mod 26. Matriks harus
+          invertible mod 26.</p>
+        <span
+          class="inline-block text-xs bg-gray-100 text-gray-500 rounded px-2 py-0.5 mb-4">linear
+          algebra · matrix encryption</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Teks Input</label>
+            <textarea id="hill-input" rows="4" placeholder="Masukkan teks..."
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition resize-y"></textarea>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Ukuran
+              Matriks</label>
+            <select id="hill-size" onchange="buildHillMatrix()"
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition">
+              <option value="2">2×2</option>
+              <option value="3">3×3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="text-xs font-medium text-gray-500">Matriks Kunci</label>
+          <div id="hill-matrix-input" class="mt-2"></div>
+          <p class="text-xs text-gray-400 mt-2">Contoh 2×2: [3,3],[2,5]
+            &nbsp;|&nbsp; Contoh 3×3: [6,24,1],[13,16,10],[20,17,15]</p>
+        </div>
+
+        <div class="flex gap-2 flex-wrap mb-4">
+          <button onclick="hillProcess('encrypt')"
+            class="px-4 py-2 bg-gray-900 hover:bg-black text-white text-sm font-medium rounded-lg transition">🔒
+            Enkripsi</button>
+          <button onclick="hillProcess('decrypt')"
+            class="px-4 py-2 bg-white hover:bg-gray-50 text-gray-800 text-sm font-medium rounded-lg border border-gray-300 transition">🔓
+            Dekripsi</button>
+          <button onclick="clearPanel('hill')"
+            class="px-4 py-2 text-gray-400 hover:text-red-500 hover:bg-red-50 text-sm font-medium rounded-lg border border-gray-200 hover:border-red-300 transition">Hapus</button>
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-gray-500">Hasil</label>
+          <div
+            class="relative mt-1.5 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 min-h-16"
+            id="hill-output-box">
+            <p
+              class="text-xs text-gray-300 uppercase tracking-wider mb-1">Output</p>
+            <p class="text-sm text-green-700 mono break-all"
+              id="hill-output">—</p>
+            <button onclick="copyOutput('hill-output')"
+              class="absolute top-2 right-2 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-400 rounded px-1.5 py-0.5 bg-white transition">Salin</button>
+          </div>
+        </div>
+        <p class="text-red-500 text-xs mt-2" id="hill-error"></p>
+      </div>
+
+      <!-- ── ENIGMA ── -->
+      <div class="panel bg-white border border-gray-200 rounded-xl p-6"
+        id="panel-enigma">
+        <p class="mono text-xs text-gray-400 mb-3">Simulasi mesin Enigma WWII —
+          3 rotor, reflektor, plugboard. Resiprokal: enkripsi = dekripsi dengan
+          setting yang sama.</p>
+        <span
+          class="inline-block text-xs bg-gray-100 text-gray-500 rounded px-2 py-0.5 mb-4">rotor
+          machine simulation · Enigma I</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Teks Input (hanya
+              huruf A–Z)</label>
+            <textarea id="en-input" rows="4" placeholder="Masukkan teks..."
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 outline-none focus:border-gray-900 focus:bg-white transition resize-y"></textarea>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-medium text-gray-500">Rotor
+                  Kiri</label>
+                <select id="en-r1"
+                  class="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none focus:border-gray-900 transition">
+                  <option value="0">Rotor I</option><option value="1">Rotor
+                    II</option><option value="2">Rotor III</option><option
+                    value="3">Rotor IV</option><option value="4">Rotor
+                    V</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-medium text-gray-500">Rotor
+                  Tengah</label>
+                <select id="en-r2"
+                  class="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none focus:border-gray-900 transition">
+                  <option value="0">Rotor I</option><option value="1"
+                    selected>Rotor II</option><option value="2">Rotor
+                    III</option><option value="3">Rotor IV</option><option
+                    value="4">Rotor V</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-medium text-gray-500">Rotor
+                  Kanan</label>
+                <select id="en-r3"
+                  class="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none focus:border-gray-900 transition">
+                  <option value="0">Rotor I</option><option value="1">Rotor
+                    II</option><option value="2" selected>Rotor
+                    III</option><option value="3">Rotor IV</option><option
+                    value="4">Rotor V</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-medium text-gray-500">Reflektor</label>
+                <select id="en-ref"
+                  class="w-full bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none focus:border-gray-900 transition">
+                  <option value="0">UKW-B</option><option
+                    value="1">UKW-C</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Posisi Awal Rotor
+              (A–Z)</label>
+            <div class="flex gap-2">
+              <input type="text" id="en-pos1" maxlength="1" value="A"
+                oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')"
+                class="w-14 text-center bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-sm mono outline-none focus:border-gray-900 transition">
+              <input type="text" id="en-pos2" maxlength="1" value="A"
+                oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')"
+                class="w-14 text-center bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-sm mono outline-none focus:border-gray-900 transition">
+              <input type="text" id="en-pos3" maxlength="1" value="A"
+                oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')"
+                class="w-14 text-center bg-gray-50 border border-gray-200 rounded-lg px-2 py-2 text-sm mono outline-none focus:border-gray-900 transition">
+            </div>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-medium text-gray-500">Plugboard (contoh:
+              AB CD EF)</label>
+            <input type="text" id="en-plug" placeholder="AB CD EF GH..."
+              oninput="this.value=this.value.toUpperCase().replace(/[^A-Z ]/g,'')"
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm mono outline-none focus:border-gray-900 transition">
+          </div>
+        </div>
+
+        <!-- Rotor display -->
+        <div class="flex gap-3 mb-4">
+          <div
+            class="flex-1 bg-gray-50 border border-gray-200 rounded-lg py-3 text-center">
+            <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Rotor
+              L</p>
+            <p class="mono text-2xl font-medium text-gray-800" id="rd-1">A</p>
+          </div>
+          <div
+            class="flex-1 bg-gray-50 border border-gray-200 rounded-lg py-3 text-center">
+            <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Rotor
+              M</p>
+            <p class="mono text-2xl font-medium text-gray-800" id="rd-2">A</p>
+          </div>
+          <div
+            class="flex-1 bg-gray-50 border border-gray-200 rounded-lg py-3 text-center">
+            <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Rotor
+              R</p>
+            <p class="mono text-2xl font-medium text-gray-800" id="rd-3">A</p>
+          </div>
+        </div>
+
+        <div class="flex gap-2 flex-wrap mb-4">
+          <button onclick="enigmaProcess()"
+            class="px-4 py-2 bg-gray-900 hover:bg-black text-white text-sm font-medium rounded-lg transition">🔒/🔓
+            Enkripsi / Dekripsi</button>
+          <button onclick="clearPanel('en')"
+            class="px-4 py-2 text-gray-400 hover:text-red-500 hover:bg-red-50 text-sm font-medium rounded-lg border border-gray-200 hover:border-red-300 transition">Hapus</button>
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-gray-500">Hasil</label>
+          <div
+            class="relative mt-1.5 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 min-h-16"
+            id="en-output-box">
+            <p
+              class="text-xs text-gray-300 uppercase tracking-wider mb-1">Output</p>
+            <p class="text-sm text-green-700 mono break-all"
+              id="en-output">—</p>
+            <button onclick="copyOutput('en-output')"
+              class="absolute top-2 right-2 text-xs text-gray-400 hover:text-gray-700 border border-gray-200 hover:border-gray-400 rounded px-1.5 py-0.5 bg-white transition">Salin</button>
+          </div>
+        </div>
+        <p class="text-red-500 text-xs mt-2" id="en-error"></p>
+      </div>
+
+      <footer class="text-center mt-10 text-xs text-blue pb-6">
+        Raihan Sahaja &mdash; 21120123130093
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
